@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "FormGuard — Auto-Save & Form Recovery",
+  "short_name": "FormGuard",
+  "version": "1.0.0",
+  "description": "Never lose typed text again. 100% local, privacy-first auto-save and instant form recovery for every website.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FormGuard — Saved Drafts",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.gumroad.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config.js", "core.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

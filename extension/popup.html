@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FormGuard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>FormGuard</h1>
+          <p class="subtitle">100% Local Auto-Save</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="planBadge" class="badge badge-free">FREE (10 max)</span>
+        <button id="openLicenseBtn" class="btn-upgrade">Upgrade $9</button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search drafts... (Pro)"
+        autocomplete="off"
+      />
+      <select id="domainFilter" title="Filter by domain">
+        <option value="all">All Sites</option>
+      </select>
+      <button id="exportBtn" class="btn-icon" title="Export all to Markdown (Pro)">
+        Export
+      </button>
+    </section>
+
+    <div id="statusToast" class="toast hidden"></div>
+
+    <main id="draftList" class="draft-list"></main>
+
+    <footer class="footer">
+      <span id="countLabel">0 drafts saved locally</span>
+      <button id="clearBtn" class="btn-link">Clear unpinned</button>
+    </footer>
+
+    <!-- License Activation Modal -->
+    <div id="licenseModal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Unlock FormGuard Pro ($9 Lifetime)</h2>
+          <button id="closeModalBtn" class="btn-close">&times;</button>
+        </div>
+        <ul class="pro-perks">
+          <li>Unlimited local draft history (up to 500 entries)</li>
+          <li>Instant full-text search &amp; site filtering</li>
+          <li>Pin important templates &amp; 1-click Markdown export</li>
+          <li>One-time payment, zero subscriptions, 100% private</li>
+        </ul>
+        <a id="checkoutLink" class="btn-primary-full" target="_blank" rel="noopener">
+          Get Lifetime License Key ($9)
+        </a>
+        <div class="divider">Already have a key?</div>
+        <div class="license-row">
+          <input id="licenseInput" type="text" placeholder="Paste Gumroad License Key..." />
+          <button id="activateBtn" class="btn-activate">Activate</button>
+        </div>
+        <p id="licenseStatus" class="license-status"></p>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

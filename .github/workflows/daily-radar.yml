@@ -1,0 +1,28 @@
+name: Daily FormGuard Lead Radar
+
+on:
+  schedule:
+    # Runs daily at 09:00 Malaysia Time (01:00 UTC)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-leads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Reddit Pain-Point Radar
+        run: node automation/reddit-radar.mjs
+      - name: Commit Updated Leads
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add automation/daily-leads.md
+          git diff --staged --quiet || git commit -m "chore: update daily FormGuard leads"
+          git push
