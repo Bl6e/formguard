@@ -1,4 +1,4 @@
-# FormGuard Daily Reddit Leads (2027-01-01)
+# FormGuard Daily Reddit Leads (2027-01-02)
 
 Found **0** high-intent posts. Pick 2–3 relevant threads and reply naturally (never spam!).
 
